@@ -225,6 +225,19 @@ Izlaz nema čvor jer su tri vrste AI tehnologije već podela po izlazu. "Ulaz" i
 | Ponovna identifikacija | otvoreno pitanje: rod (Problem samo kada je neovlašćena) |
 | Retrospektivno testiranje | Evaluacija |
 
+**Sidra (pretraživanje sopstvenih dokumenata i bezbednost tih podataka):**
+
+| Sidro | Čvor |
+|---|---|
+| Agentsko pretraživanje | Rešenje (preklapa se sa Dopunom generisanja pretraživanjem kada agent traži u zadatom skupu dokumenata) |
+| Isečak dokumenta | Ulaz (rod: deo dokumenta, preko Konteksta modela) |
+| Semantička pretraga | Analiza sadržaja |
+| Neovlašćeno pronalaženje, Trovanje skupa dokumenata | Problem |
+| Izlaganje podataka spoljnom pružaocu | Problem (podaci napuštaju organizaciju na tri mesta: izračunavanje vektora, vektorska baza, poziv modela) |
+| Utemeljenost odgovora | Metrika uspeha (Odziv i Preciznost prošireni na pretraživanje) |
+| Model otvorenih težina | AI tehnologija (vrsta Velikog jezičkog modela; lokalno izvršavanje je Rešenje za Izlaganje podataka spoljnom pružaocu) |
+| Poverljivo računarstvo | Rešenje za Izlaganje podataka spoljnom pružaocu |
+
 
 ## 4. Status svih 103 pojma iz PR-ova
 
