@@ -20,7 +20,7 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - **MCP serveri**: posrednici preko kojih sistem za dijagnostiku kvarova pristupa ERP sistemu, sistemu za prikupljanje senzorskih podataka i sistemu za tehničku dokumentaciju.
 - **Platforma za praćenje AI agenata (Arize Phoenix)**: beleži tragove izvršavanja sistema za dijagnostiku kvarova, potrošnju tokena i rezultate evaluacije.
 - **Autonomno transportno vozilo (AGV)**: prevozi palete između skladišta i mašina.
-- **Baterija i sigurnost AGV vozila**: vozilo nosi jednu paletu po vožnji. Radi na bateriju i puni se na punjaču kod skladišta (punjenje sa 20% na 90% traje 40 minuta). Ima sigurnosni skener koji ga zaustavlja pred preprekom ili čovekom, nezavisno od sistema koji mu zadaje zadatke.
+- **Baterija i sigurnost AGV vozila**: vozilo nosi jednu paletu po vožnji. Radi na bateriju i puni se na punjaču kod skladišta (punjenje sa 20% na 90% traje 40 minuta). Ima sigurnosni skener koji ga zaustavlja pred preprekom ili čovekom, nezavisno od sistema koji mu zadaje zadatke. Kada naiđe na prepreku, javlja sistemu za raspoređivanje transporta u kom je prolazu stao.
 - **Sistem za raspoređivanje transporta**: posle svakog završenog zadatka bira sledeću akciju AGV vozila: koji otvoreni zahtev za transport da izvrši, da li da doveze materijal mašini koja još nije otvorila zahtev ili da ode na punjenje. Ranije je radio po pravilu "prvi prijavljen, prvi uslužen", a sada koristi politiku naučenu učenjem potkrepljivanjem.
 - **Simulator unutrašnjeg transporta**: programski model hale napravljen iz zapisa o transportu (raspored hale, brzina vozila, trajanje utovara i istovara, potrošnja baterije, učestalost zahteva po mašini). Služi za učenje i proveru politike raspoređivanja.
 - **Skladište**: sirovina (čelične šipke) i gotovih delova.
@@ -39,7 +39,7 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - Servisni nalozi: opis kvara, verovatan uzrok, procedura popravke, potrebni delovi, procenjeni trošak i rok. Nacrt priprema sistem za dijagnostiku kvarova, a nalog odobrava rukovodilac održavanja. Nalog čitaju i operateri koji učestvuju u popravci.
 - Kadrovska evidencija (podaci o zaposlenima, uključujući zarade) i troškovi proizvodnje po nalogu i mašini.
 - Tragovi izvršavanja sistema za dijagnostiku kvarova: koraci, ulazi i izlazi poziva modela i alata, trajanje i potrošnja tokena.
-- Zapisi o transportu: zahtevi za transport (mašina, vreme otvaranja), izabrana akcija vozila, vreme preuzimanja i isporuke, nivo baterije i minuti zastoja mašina zbog čekanja materijala.
+- Zapisi o transportu: zahtevi za transport (mašina, vreme otvaranja), izabrana akcija vozila, vreme preuzimanja i isporuke, nivo baterije, prepreke koje je skener vozila prijavio po prolazima i minuti zastoja mašina zbog čekanja materijala.
 
 ### Ljudi i uloge
 - Rukovodilac održavanja.
@@ -106,4 +106,4 @@ Kada sistem za prediktivno održavanje upozori na rizik otkaza ili operater prij
 Sistem za raspoređivanje transporta posle svakog završenog zadatka bira sledeću akciju AGV vozila. Politika je naučena učenjem potkrepljivanjem u simulatoru unutrašnjeg transporta, jer niko ne zna unapred koji je redosled najbolji, pa nema primera ispravnih odluka za nadgledano učenje. Uz pravilo "prvi prijavljen, prvi uslužen" mašine su stajale prosečno 46 minuta po smeni čekajući materijal. Naučena politika je u simulatoru dala 18 minuta, u prvoj nedelji u hali 31 minut, a posle dopune simulatora zakrčenjem prolaza pri smeni smena 22 minuta.
 - Korisnik: rukovodilac skladišta.
 - Ograničenja: kada baterija padne ispod 20%, jedina dozvoljena akcija je punjenje; vozilo nosi jednu paletu po vožnji; nova verzija politike se pušta u rad tek kada je odobri rukovodilac skladišta, koji može u svakom trenutku da preuzme ručno raspoređivanje.
-- Metrika uspeha: ukupni minuti zastoja mašina zbog čekanja materijala po smeni.
+- Metrika uspeha: ukupni minuti zastoja mašina zbog čekanja materijala po smeni. Prati se prosek, ali i najveći zastoj u jednoj smeni i udeo smena sa više od 60 minuta zastoja, granice koju je odredio rukovodilac skladišta, jer dve politike sa istim prosekom mogu se razlikovati u tome koliko često daju izrazito loše smene.

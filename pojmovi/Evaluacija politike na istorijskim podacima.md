@@ -14,4 +14,5 @@ Posle jaza između simulacije i stvarnosti inženjer za AI sisteme u fabrici [[O
 ## Napomene
 - Razlika od [[Retrospektivno testiranje|retrospektivnog testiranja]]: tamo se predikcija poredi sa ishodom koji se dogodio bez obzira na nju. Ovde akcije menjaju okolinu, pa ishod akcija koje nisu izabrane nije poznat i mora se proceniti.
 - Procena je moguća samo za akcije koje je ranija politika bar ponekad birala. Deterministička ranija politika ne daje takve podatke.
+- Očekivani povrat je prosek i ne pokazuje rizik retkih, izrazito loših ishoda. Dve politike sa prosekom od 22 minuta mogu se razlikovati u tome koliko često smena pređe 60 minuta zastoja. Zato se uz prosek procenjuju i mere najveći zastoj u smeni i udeo smena iznad prihvatljive granice.
 - Procena je neizvesna, pa se navodi interval, a ne jedan broj. Ona ne zamenjuje merenje u radu, ali smanjuje rizik da se u halu pusti lošija politika.
