@@ -15,5 +15,6 @@ Nacrt radne instrukcije u fabrici [[Orion Precizni Delovi]] sadrži deset tvrdnj
 - Utemeljenost poredi odgovor sa izvorima iz konteksta, a činjenična ispravnost sa stvarnim stanjem. Nacrt zasnovan na otrovanom atestu ([[Trovanje skupa dokumenata|trovanje skupa dokumenata]]) je utemeljen, a netačan. Tačan podatak koji model zna iz treniranja, a za koji nema izvora u kontekstu, je ispravan, ali nije utemeljen.
 - Neutemeljena tvrdnja je mesto gde je moguća halucinacija, ali nije svaka neutemeljena tvrdnja netačna.
 - Meri se tako što se odgovor razloži na tvrdnje, pa se za svaku proverava da li sledi iz konteksta. Oba koraka u praksi često radi [[Veliki jezički model kao evaluator|veliki jezički model kao evaluator]], pa je i sama vrednost procena sa greškom.
-- Ne meri da li navedeni izvor zaista potkrepljuje tvrdnju uz koju je naveden. To je pitanje atribucije (Rashkin i dr., 2023).
+- Ne meri da li navedeni izvor zaista potkrepljuje tvrdnju uz koju je naveden. To meri [[Ispravnost atribucije|ispravnost atribucije]].
+- Kada izvori u kontekstu protivreče jedni drugima ([[Konflikt između izvora|konflikt između izvora]]), odgovor je utemeljen koju god vrednost model izabere.
 - Kvalitet pretraživanja koje prethodi generisanju meri se [[Odziv|odzivom]] i [[Preciznost|preciznošću]] pretraživanja.

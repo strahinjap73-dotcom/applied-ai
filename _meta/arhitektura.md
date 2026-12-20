@@ -232,7 +232,8 @@ Izlaz nema čvor jer su tri vrste AI tehnologije već podela po izlazu. "Ulaz" i
 | Agentsko pretraživanje | Rešenje (preklapa se sa Dopunom generisanja pretraživanjem kada agent traži u zadatom skupu dokumenata) |
 | Isečak dokumenta | Ulaz (rod: deo dokumenta, preko Konteksta modela) |
 | Semantička pretraga | Analiza sadržaja |
-| Neovlašćeno pronalaženje, Trovanje skupa dokumenata | Problem |
+| Neovlašćeno pronalaženje, Trovanje skupa dokumenata, Konflikt između izvora | Problem (razrešavanje konflikta je u napomenama, bez zasebne beleške) |
+| Ispravnost atribucije | Metrika uspeha (dopunjuje Utemeljenost odgovora) |
 | Izlaganje podataka spoljnom pružaocu | Problem (podaci napuštaju organizaciju na tri mesta: izračunavanje vektora, vektorska baza, poziv modela) |
 | Utemeljenost odgovora | Metrika uspeha (Odziv i Preciznost prošireni na pretraživanje) |
 | Model otvorenih težina | AI tehnologija (vrsta Velikog jezičkog modela; lokalno izvršavanje je Rešenje za Izlaganje podataka spoljnom pružaocu) |
