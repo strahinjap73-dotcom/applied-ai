@@ -14,5 +14,6 @@ Tehnolog u fabrici [[Orion Precizni Delovi]] traži nacrt radne instrukcije za o
 ## Napomene
 - Smanjuje [[Halucinacija|halucinacije]], ali ih ne uklanja. Model i dalje može pogrešno da pročita pronađeni deo, a pretraga može da pronađe pogrešan dokument.
 - Svaki dokument u skupu postaje mogući put za [[Ubacivanje instrukcija|ubacivanje instrukcija]].
+- Skup dokumenata se najčešće unapred deli na [[Isečak dokumenta|isečke]] i upisuje u vektorsku bazu, iz koje se za svaki upit pronalaze relevantni isečci.
 - Kako pretraga radi iznutra (embedding, vektorska baza) je crna kutija i ne opisuje se.
 - Za razliku od [[Ponovno treniranje|ponovnog treniranja]], model se ne menja. Kada se dokumentacija promeni, dovoljno je ažurirati skup dokumenata.

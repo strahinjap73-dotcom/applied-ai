@@ -6,7 +6,7 @@ izvor: "Altman i Bland (1994), Diagnostic tests 2: predictive values, BMJ 309:10
 # Preciznost (Precision)
 
 ## Definicija
-Preciznost je [[Metrika uspeha|metrika uspeha]] detekcije: udeo primera u kojima je pojava zaista prisutna među svim primerima koje je sistem prijavio.
+Preciznost je [[Metrika uspeha|metrika uspeha]] detekcije ili pretraživanja: udeo primera u kojima je pojava zaista prisutna među svim primerima koje je sistem prijavio, odnosno vratio.
 
 ## Primer
 Pri [[Prevalencija|prevalenciji]] od 1%, odzivu (osetljivosti) i specifičnosti od 95%, na 10.000 pregleda sistem prijavi 590 snimaka, od kojih je 95 zaista bolesnih. Preciznost (pozitivna prediktivna vrednost) je 95 / 590 = 16,1%.

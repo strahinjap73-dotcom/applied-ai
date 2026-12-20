@@ -13,6 +13,7 @@ Pojmovi koje publika zna bez definisanja. Nemaju belešku i ne linkuju se. Ne ot
 - objekat, obrazac, privatnost, ulaz i izlaz (u opštem smislu)
 - alat (tool), token, protokol, klijent i server
 - graf, čvor grafa i grana grafa (u opštem smislu; Prostorno-vremenski graf i Mreža mobilnosti imaju svoje beleške)
+- dokument, indeks, vektor i relevantnost, u značenju iz odluke 2026-12-18
 
 ## Promene konvencija
 - 2026-11-09: **Vrste AI tehnologije** se određuju po izlazu: sadržaj, procena svojstva ulaza, izbor akcije. Jedan sistem može biti više vrsta.
@@ -50,6 +51,11 @@ Pojmovi koje publika zna bez definisanja. Nemaju belešku i ne linkuju se. Ne ot
 - 2026-12-07: Alias "kalibrisano poverenje" (Odgovarajuće oslanjanje) nije Kalibracija modela. Prvo se odnosi na poverenje lekara, drugo na verovatnoće koje model iskazuje.
 - 2026-12-09: **Graf, čvor grafa i grana grafa** su pretpostavljeni pojmovi, po predlogu Bojana. Mreža mobilnosti i Prostorno-vremenski graf su grafovske strukture koje služe kao Ulaz, a Grafovska neuronska mreža je model koji ih obrađuje.
 - 2026-12-07: Beleške iz runde 3 su pregledane kao celina. Svi nazivi fajlova su u NFC obliku (tri fajla iz runde 2 su bila razložena).
+- 2026-12-18: **Pojmovi pretraživanja bez sopstvene beleške**, po komentaru lovca na mrlje. Dokument je jedinica sadržaja u izvornom sistemu: fajl, stranica ili zapis, pa je i zapis u ERP sistemu dokument. Indeks je skup isečaka pripremljenih za pretragu. Vektor je numerički zapis teksta, a kako nastaje je crna kutija. Isečak je relevantan za upit ako sadrži informaciju potrebnu za odgovor, po proceni čoveka, i ta procena je referentna istina za odziv i preciznost pretraživanja.
+- 2026-12-18: **Semantička pretraga meri bliskost vektora, a ne značenje.** Definicija kaže da se vraćaju dokumenti čiji su zapisi najbliži zapisu upita. Zapisi značenje odražavaju samo približno, pa su primer N-2417/N-2420 i rečenice „treba / ne treba zameniti” u napomenama, kao slabost.
+- 2026-12-18: **Organizacija, ne "vlasnik podataka"**, u Izlaganju podataka spoljnom pružaocu i Poverljivom računarstvu. Za podatke o ličnosti organizacija je rukovalac, a pružalac obrađivač (u Lipi rukovalac je poliklinika). Baza ne koristi "rukovalac" u definiciji, jer problem važi i za podatke koji nisu podaci o ličnosti. Tehnička kontrola znači da organizacija tehničkim sredstvima sama sprovodi i proverava šta se dešava sa podacima (mesto obrade, šifrovanje, atestacija). Pravna kontrola znači da je pružalac ugovorom obavezan, a provera je moguća samo revizijom ili pred sudom.
+- 2026-12-20: **Ispravnost atribucije** je zasebna Metrika uspeha (citation precision): udeo navedenih izvora koji potkrepljuju tvrdnju uz koju su navedeni. "Atribucija izvora" (navođenje izvora uz tvrdnju) definiše se u njoj i nema svoju belešku. Udeo potkrepljenih tvrdnji (citation recall) je u napomeni, jer se skoro poklapa sa Utemeljenošću odgovora. Primer je samo iz Oriona. U Utemeljenosti je uputnica na Rashkin i dr. (2023) zamenjena linkom, jer je njihova mera AIS bliža samoj utemeljenosti.
+- 2026-12-20: **Konflikt između izvora** je Problem (inter-context conflict, Xu i dr. 2024). Sukob konteksta sa naučenim znanjem modela (context-memory conflict) nije obuhvaćen. Razrešavanje po autoritetu, aktuelnosti i pouzdanosti izvora, uz prepuštanje odluke čoveku kada pravilo ne razrešava konflikt, ostaje u napomenama, a ne kao zasebno Rešenje. Pravila razrešavanja su konvencija baze: Xu i dr. (2024) ih ne navode.
 
 ## Otvorena pitanja
 - Srpski termin za "činjenična ispravnost" (factuality) nije ustaljen.

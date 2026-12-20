@@ -15,7 +15,8 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - **ERP sistem**: proizvodni nalozi, zalihe, nabavka, fakture, ugovori, troškovi proizvodnje i kadrovska evidencija.
 - **Sistem za prediktivno održavanje**: iz senzorskih očitavanja procenjuje verovatnoću otkaza vretena u narednih deset dana i predlaže intervenciju.
 - **Linija za vizuelnu kontrolu**: kamere nad izlaznom trakom.
-- **Sistem za tehničku dokumentaciju**: crteži, radne instrukcije i CNC programi koje priprema tehnolog, kao i dokumentacija proizvođača mašina (dozvoljene vrednosti vibracija, procedure zamene vretena).
+- **Sistem za tehničku dokumentaciju**: crteži, radne instrukcije i CNC programi koje priprema tehnolog, kao i dokumentacija proizvođača mašina (dozvoljene vrednosti vibracija, procedure zamene vretena) i katalozi proizvođača reznog alata (dozvoljene brzine rezanja po materijalu; runda 4). Dokumentacija i atesti materijala dobavljača čelika podeljeni su na isečke i smešteni u vektorsku bazu iz koje pretražuje sistem za nacrte radnih instrukcija. U prvoj verziji baza je sadržala i izveštaje o troškovima proizvodnje iz ERP sistema; uklonjeni su jer baza ne nosi ovlašćenja ERP sistema. Ugovori sa kupcima nisu u bazi (runda 4).
+- **Sistem za nacrte radnih instrukcija**: jezički model koji tehnologu piše nacrt radne instrukcije iz opisa dela, mašine i tehničke dokumentacije. Uveden je u dve faze: prvo kao dopuna generisanja pretraživanjem u unapred zadatim koracima, u kojoj program pre generisanja pretraži tehničku dokumentaciju i pronađene isečke doda u kontekst modela, a sada kao AI agent koji pretražuje agentski: tokom rada sam bira šta će i kojim alatom da traži (runda 4).
 - **Sistem za dijagnostiku kvarova**: na zahtev rukovodioca održavanja utvrđuje verovatan uzrok kvara mašine i priprema nacrt servisnog naloga. Uveden je u tri faze: prvo kao agentski tok rada sa fiksnim koracima, zatim kao jedan AI agent koji sam bira korake, a sada radi kao višeagentski sistem sa koordinacionim agentom i tri agenta (za senzorske podatke, za tehničku dokumentaciju i za troškove).
 - **MCP serveri**: posrednici preko kojih sistem za dijagnostiku kvarova pristupa ERP sistemu, sistemu za prikupljanje senzorskih podataka i sistemu za tehničku dokumentaciju.
 - **Platforma za praćenje AI agenata (Arize Phoenix)**: beleži tragove izvršavanja sistema za dijagnostiku kvarova, potrošnju tokena i rezultate evaluacije.
@@ -72,10 +73,10 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 Svaki slučaj je upotreba AI tehnologije u ovoj fabrici radi zadatog cilja. Na njima se testira cela arhitektura (`_meta/arhitektura.md`). Novi slučaj se dodaje ovde, ne u novi kontekst.
 
 ### Nacrt radne instrukcije (generisanje sadržaja)
-Tehnolog dobija od jezičkog modela nacrt radne instrukcije za novi deo na osnovu opisa dela, mašine i tehničke dokumentacije, pa ga pregleda i odobrava.
+Tehnolog dobija od jezičkog modela nacrt radne instrukcije za novi deo na osnovu opisa dela, mašine i tehničke dokumentacije, pa ga pregleda i odobrava. Nacrt piše sistem za nacrte radnih instrukcija, koji je tehničku dokumentaciju prvo pretraživao u unapred zadatim koracima, a sada pretražuje agentski (runda 4).
 - Korisnik: tehnolog.
-- Ograničenje: tehnolog ima ograničeno vreme za pregled.
-- Metrika uspeha: činjenična ispravnost nacrta prema tehničkoj dokumentaciji.
+- Ograničenja: tehnolog ima ograničeno vreme za pregled; tehnolog ne sme da vidi podatke iz ERP sistema za koje nema ovlašćenje (runda 4); kada se odobrena interna radna instrukcija i dokumentacija proizvođača razlikuju, važi interna instrukcija, ali nikad iznad granice proizvođača, a razliku koju pravilo ne razrešava odlučuje tehnolog (uvedeno posle konflikta kataloga glodala i instrukcije RI-112, runda 4).
+- Metrike uspeha: činjenična ispravnost nacrta prema tehničkoj dokumentaciji; utemeljenost nacrta u pronađenim isečcima; ispravnost atribucije, jer tehnolog nacrt proverava po navedenim izvorima; odziv i preciznost pretraživanja dokumentacije (runda 4).
 
 ### Vizuelna kontrola delova (analiza sadržaja)
 Kamere nad izlaznom trakom snimaju delove, a sistem otkriva defekte i prijavljuje ih kontroloru kvaliteta.
