@@ -21,6 +21,9 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - **MCP serveri**: posrednici preko kojih sistem za dijagnostiku kvarova pristupa ERP sistemu, sistemu za prikupljanje senzorskih podataka i sistemu za tehničku dokumentaciju.
 - **Platforma za praćenje AI agenata (Arize Phoenix)**: beleži tragove izvršavanja sistema za dijagnostiku kvarova, potrošnju tokena i rezultate evaluacije.
 - **Autonomno transportno vozilo (AGV)**: prevozi palete između skladišta i mašina.
+- **Baterija i sigurnost AGV vozila**: vozilo nosi jednu paletu po vožnji. Radi na bateriju i puni se na punjaču kod skladišta (punjenje sa 20% na 90% traje 40 minuta). Ima sigurnosni skener koji ga zaustavlja pred preprekom ili čovekom, nezavisno od sistema koji mu zadaje zadatke. Kada naiđe na prepreku, javlja sistemu za raspoređivanje transporta u kom je prolazu stao.
+- **Sistem za raspoređivanje transporta**: posle svakog završenog zadatka bira sledeću akciju AGV vozila: koji otvoreni zahtev za transport da izvrši, da li da doveze materijal mašini koja još nije otvorila zahtev ili da ode na punjenje. Ranije je radio po pravilu "prvi prijavljen, prvi uslužen", a sada koristi politiku naučenu učenjem potkrepljivanjem.
+- **Simulator unutrašnjeg transporta**: programski model hale napravljen iz zapisa o transportu (raspored hale, brzina vozila, trajanje utovara i istovara, potrošnja baterije, učestalost zahteva po mašini). Služi za učenje i proveru politike raspoređivanja.
 - **Skladište**: sirovina (čelične šipke) i gotovih delova.
 - **Brojila električne energije**: po proizvodnim halama.
 
@@ -37,6 +40,7 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - Servisni nalozi: opis kvara, verovatan uzrok, procedura popravke, potrebni delovi, procenjeni trošak i rok. Nacrt priprema sistem za dijagnostiku kvarova, a nalog odobrava rukovodilac održavanja. Nalog čitaju i operateri koji učestvuju u popravci.
 - Kadrovska evidencija (podaci o zaposlenima, uključujući zarade) i troškovi proizvodnje po nalogu i mašini.
 - Tragovi izvršavanja sistema za dijagnostiku kvarova: koraci, ulazi i izlazi poziva modela i alata, trajanje i potrošnja tokena.
+- Zapisi o transportu: zahtevi za transport (mašina, vreme otvaranja), izabrana akcija vozila, vreme preuzimanja i isporuke, nivo baterije, prepreke koje je skener vozila prijavio po prolazima i minuti zastoja mašina zbog čekanja materijala.
 
 ### Ljudi i uloge
 - Rukovodilac održavanja.
@@ -48,6 +52,8 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - Referent ugovora.
 - Direktor proizvodnje.
 - Inženjer za AI sisteme: održava sistem za dijagnostiku kvarova i MCP servere i prati njihov rad na platformi za praćenje.
+- Inženjer za AI sisteme takođe održava simulator unutrašnjeg transporta i uči politiku raspoređivanja.
+- Rukovodilac skladišta: odgovara za skladište i unutrašnji transport. Odobrava puštanje nove verzije politike raspoređivanja i može u svakom trenutku da preuzme ručno raspoređivanje.
 
 ### Procesi
 - Planiranje proizvodnje (nedeljno).
@@ -57,6 +63,7 @@ Orion Precizni Delovi je izmišljena srednja fabrika (oko 120 zaposlenih) koja p
 - Nabavka sirovine.
 - Isporuka kupcima.
 - Mesečni obračun zarada u ERP sistemu, tokom koga ERP sporo odgovara na upite.
+- Unutrašnji transport: sistem za praćenje proizvodnje otvara zahtev za transport kada na paleti uz mašinu ostane manje od 10 šipki. Mašine troše šipke različitom brzinom, pa 10 šipki traje od 15 minuta (CNC-07 i CNC-09) do 45 minuta (CNC-03). Pri smeni smena palete sa gotovim delovima se ostavljaju u prolazu kod CNC-09 i CNC-10, pa je vožnja do CNC-11 i CNC-12 tada dvostruko duža.
 
 ### Pravila i ograničenja
 - Mašina u jednom trenutku obrađuje najviše jedan nalog.
@@ -95,3 +102,9 @@ Kada sistem za prediktivno održavanje upozori na rizik otkaza ili operater prij
 - Korisnik: rukovodilac održavanja.
 - Ograničenja: sistem sme samo da čita podatke, i to samo one potrebne za dijagnostiku; nalog postaje važeći tek kada ga rukovodilac odobri; jedna analiza sme da potroši najviše 300.000 tokena.
 - Metrike uspeha: tehnička ispravnost dijagnoze i predložene procedure prema tehničkoj dokumentaciji i evidenciji otkaza; broj tokena potrošenih po analizi.
+
+### Raspoređivanje unutrašnjeg transporta (odlučivanje, učenje potkrepljivanjem)
+Sistem za raspoređivanje transporta posle svakog završenog zadatka bira sledeću akciju AGV vozila. Politika je naučena učenjem potkrepljivanjem u simulatoru unutrašnjeg transporta, jer niko ne zna unapred koji je redosled najbolji, pa nema primera ispravnih odluka za nadgledano učenje. Uz pravilo "prvi prijavljen, prvi uslužen" mašine su stajale prosečno 46 minuta po smeni čekajući materijal. Naučena politika je u simulatoru dala 18 minuta, u prvoj nedelji u hali 31 minut, a posle dopune simulatora zakrčenjem prolaza pri smeni smena 22 minuta.
+- Korisnik: rukovodilac skladišta.
+- Ograničenja: kada baterija padne ispod 20%, jedina dozvoljena akcija je punjenje; vozilo nosi jednu paletu po vožnji; nova verzija politike se pušta u rad tek kada je odobri rukovodilac skladišta, koji može u svakom trenutku da preuzme ručno raspoređivanje.
+- Metrika uspeha: ukupni minuti zastoja mašina zbog čekanja materijala po smeni. Prati se prosek, ali i najveći zastoj u jednoj smeni i udeo smena sa više od 60 minuta zastoja, granice koju je odredio rukovodilac skladišta, jer dve politike sa istim prosekom mogu se razlikovati u tome koliko često daju izrazito loše smene.
